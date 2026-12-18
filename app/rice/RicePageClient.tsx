@@ -285,7 +285,7 @@ export default function RicePageClient() {
           onClick={() => setSelectedProductForDetails(null)}
         >
           <div
-            className="relative w-full max-w-[95vw] lg:max-w-6xl xl:max-w-7xl bg-[#FAF9F6] rounded-2xl sm:rounded-3xl border border-neutral-200 shadow-2xl p-5 sm:p-7 lg:p-8 max-h-[90vh] overflow-y-auto sm:overflow-hidden no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden flex flex-col justify-between animate-in zoom-in-95 duration-200"
+            className="relative w-full max-w-[95vw] lg:max-w-6xl xl:max-w-7xl bg-[#FAF9F6] rounded-2xl sm:rounded-3xl border border-neutral-200 shadow-2xl p-5 sm:p-7 lg:p-8 max-h-[90vh] overflow-y-auto sm:overflow-hidden no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden block sm:flex sm:flex-col sm:justify-between animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -326,7 +326,7 @@ export default function RicePageClient() {
             </div>
 
             {/* Modal Body */}
-            <div className="py-3.5 sm:py-5 space-y-3.5 sm:space-y-5 flex-1 min-h-0">
+            <div className="py-3.5 sm:py-5 space-y-3.5 sm:space-y-5 sm:flex-1 sm:min-h-0">
               {/* Verified Product Specifications */}
               <div>
                 <h4 className="text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2.5">

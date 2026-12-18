@@ -207,7 +207,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                 Direct Trade Channels
               </p>
               {[
-                { Icon: MapPin, label: "Origin Hub", value: "Kathmandu, Nepal · Dubai, UAE" },
+                { Icon: MapPin, label: "Origin Hub", value: "Kathmandu, Nepal" },
                 { Icon: Mail, label: "Trade Desk", value: "hello@monagrow.com", href: "mailto:hello@monagrow.com" },
                 { Icon: Phone, label: "Enquiry Line", value: "+971 53 462 527", href: "tel:+97153462527" },
               ].map(({ Icon, label, value, href }) => {
