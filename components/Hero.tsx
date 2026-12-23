@@ -38,7 +38,7 @@ const COFFEE_PARTICLES = [
   "/assets/coffee-particle-2.png",
   "/assets/coffee-particle-3.png",
 ];
-const QUOTE_NAMES = ["Premium Basmati Steam Rice", "Specialty Estate Coffee", "Royal Mixed Dry Fruits", "Refined Sugar (ICUMSA 45)"];
+const QUOTE_NAMES = ["Specialty Estate Coffee", "Premium Basmati Steam Rice", "Royal Mixed Dry Fruits", "Refined Sugar (ICUMSA 45)"];
 const BACKGROUNDS = ["#754832", "#142e61", "#3e164f", "#516b3b"];
 function blendColour(from: string, to: string, progress: number) {
   const channels = [1, 3, 5].map(offset => {
@@ -53,7 +53,7 @@ export default function Hero({ onOpenQuoteModal, filterProduct }: HeroProps) {
   const stage = useRef<HTMLDivElement>(null);
 
   const isSingleProduct = Boolean(filterProduct);
-  const productIndex = filterProduct ? (({ rice: 0, coffee: 1, "dry-fruits": 2, dryfruits: 2, sugar: 3 } as Record<string, number>)[filterProduct] ?? 0) : 0;
+  const productIndex = filterProduct ? (({ coffee: 0, rice: 1, "dry-fruits": 2, dryfruits: 2, sugar: 3 } as Record<string, number>)[filterProduct] ?? 0) : 0;
   const activeProducts = useMemo(() => isSingleProduct ? [PRODUCTS[productIndex]] : PRODUCTS, [isSingleProduct, productIndex]);
   const activeBackgrounds = useMemo(() => isSingleProduct ? [BACKGROUNDS[productIndex]] : BACKGROUNDS, [isSingleProduct, productIndex]);
   const activeQuoteNames = isSingleProduct ? [QUOTE_NAMES[productIndex]] : QUOTE_NAMES;
