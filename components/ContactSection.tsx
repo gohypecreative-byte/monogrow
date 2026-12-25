@@ -80,14 +80,43 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError(null);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          company: formData.company,
+          email: formData.email,
+          destinationPort: formData.country,
+          product: formData.product,
+          message: formData.message,
+          source: "contact-section",
+        }),
+        signal: controller.signal,
+      });
+      const contentType = res.headers.get("content-type") || "";
+      const data = contentType.includes("application/json") ? await res.json() : {};
+      if (!res.ok) throw new Error(data.error || `Failed to send enquiry (${res.status}).`);
       setIsSubmitted(true);
-    }, 700);
+    } catch (err: any) {
+      if (err?.name === "AbortError") {
+        setSubmitError("Request timed out. Please check your SMTP connection or try again.");
+      } else {
+        setSubmitError(err.message || "Failed to send enquiry. Please try again.");
+      }
+    } finally {
+      clearTimeout(timeoutId);
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -399,6 +428,12 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
 
                     {/* Divider */}
                     <div className="border-t border-[#F0E8E0]" />
+
+                    {submitError && (
+                      <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 text-center font-sans">
+                        {submitError}
+                      </p>
+                    )}
 
                     {/* Footer row: privacy note + submit */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between pt-1">

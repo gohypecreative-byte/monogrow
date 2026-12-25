@@ -49,6 +49,7 @@ export default function QuoteModal({
 
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [prevCommodity, setPrevCommodity] = useState(initialCommodity);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -69,13 +70,36 @@ export default function QuoteModal({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError(null);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          source: "quote-modal",
+        }),
+        signal: controller.signal,
+      });
+      const contentType = res.headers.get("content-type") || "";
+      const data = contentType.includes("application/json") ? await res.json() : {};
+      if (!res.ok) throw new Error(data.error || `Failed to submit quote request (${res.status}).`);
       setSubmitted(true);
-    }, 500);
+    } catch (err: any) {
+      if (err?.name === "AbortError") {
+        setSubmitError("Request timed out. Please check your SMTP connection or try again.");
+      } else {
+        setSubmitError(err.message || "Failed to submit quote request. Please try again.");
+      }
+    } finally {
+      clearTimeout(timeoutId);
+      setIsSubmitting(false);
+    }
   };
 
   const handleResetAndClose = () => {
@@ -282,6 +306,11 @@ export default function QuoteModal({
 
               {/* Bottom Actions Area */}
               <div className="pt-5 sm:pt-6 space-y-3">
+                {submitError && (
+                  <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 text-center">
+                    {submitError}
+                  </p>
+                )}
                 <div className="flex justify-center">
                   <button
                     type="submit"
