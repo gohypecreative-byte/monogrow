@@ -70,8 +70,7 @@ export default function CustomerSupportPage() {
           </header>
 
           {/* Direct Support Channels Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-14">
-            <div className="p-6 rounded-3xl bg-white border border-[#e8e2d8] shadow-sm flex flex-col justify-between gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-14">
             <div className="p-6 rounded-3xl bg-white border border-[#e8e2d8] shadow-sm flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="w-10 h-10 rounded-2xl bg-[#740707]/10 flex items-center justify-center text-[#740707]">
