@@ -202,23 +202,19 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
 
               {/* Copyright & accreditation */}
               <p className="mt-3 sm:mt-5 text-xs sm:text-[13px] text-[#740707]/70 leading-relaxed font-normal">
-                &copy; 2026 Monagrow Global / Direct Origin Agro Export &bull; ISO 22000 Certified
+                &copy; 2026 Monagrow Global / Direct Origin Agro Export
               </p>
             </div>
 
             {/* Direct Contact Snapshot */}
             <div className={`${styles.contacts} mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-[#740707]/15 space-y-2 text-xs text-[#740707]/80`}>
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#740707] shrink-0" />
-                <a href="tel:+97153462527" className="font-semibold text-[#740707]">+971 53 462 527</a>
-              </div>
-              <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#740707] shrink-0" />
                 <a href="mailto:hello@monagrow.com" className="font-semibold text-[#740707]">hello@monagrow.com</a>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#740707] shrink-0" />
-                <span>MONAGROW Global Pvt Ltd, Kathmandu, Bagmati, Nepal</span>
+                <span>Kathmandu, Bagmati, Nepal</span>
               </div>
             </div>
           </div>
@@ -340,7 +336,7 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
               <div className="flex items-center gap-3">
                 {/* Instagram */}
                 <a
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/monagrow_?hvrq=MTF3OWJ2ZWtobnM0eg%3D%3D&utm_source=qr"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-9 h-9 rounded-full bg-[#740707]/5 hover:bg-[#740707] text-[#740707] hover:text-white border border-[#740707]/20 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
@@ -355,7 +351,7 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
 
                 {/* Facebook */}
                 <a
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/share/19DzpFeksD/?mibextid=wwXIfr"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-9 h-9 rounded-full bg-[#740707]/5 hover:bg-[#740707] text-[#740707] hover:text-white border border-[#740707]/20 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
@@ -363,6 +359,19 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                     <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                  </svg>
+                </a>
+
+                {/* TikTok */}
+                <a
+                  href="https://www.tiktok.com/@monagrow.coffee"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-[#740707]/5 hover:bg-[#740707] text-[#740707] hover:text-white border border-[#740707]/20 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
+                  aria-label="TikTok"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z" />
                   </svg>
                 </a>
               </div>

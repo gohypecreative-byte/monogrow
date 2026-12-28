@@ -172,59 +172,39 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
               </div>
             </div>
 
-            {/* Dubai Card */}
+            {/* Partner Network Card */}
             <div
               data-reveal
               data-delay="220"
-              className="group relative p-7 sm:p-8 rounded-3xl bg-white/[0.10] hover:bg-white/[0.15] border border-white/25 hover:border-[#e3b873]/70 backdrop-blur-md transition-all duration-300 shadow-[0_8px_32px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_44px_rgba(0,0,0,0.3)] hover:-translate-y-1"
+              className="group relative p-7 sm:p-8 rounded-3xl bg-white/[0.10] hover:bg-white/[0.15] border border-white/25 hover:border-[#e3b873]/70 backdrop-blur-md transition-all duration-300 shadow-[0_8px_32px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_44px_rgba(0,0,0,0.3)] hover:-translate-y-1 flex flex-col justify-between"
             >
               <div className="absolute top-0 left-0 right-0 h-[2px] rounded-t-3xl bg-gradient-to-r from-[#e3b873] via-[#e3b873]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#e3b873]/25 border border-[#e3b873]/40 flex items-center justify-center text-[#e3b873] shrink-0 shadow-[0_2px_12px_rgba(227,184,115,0.25)]">
-                  <Globe className="w-5 h-5" />
+              <div>
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-12 h-12 rounded-2xl bg-[#e3b873]/25 border border-[#e3b873]/40 flex items-center justify-center text-[#e3b873] shrink-0 shadow-[0_2px_12px_rgba(227,184,115,0.25)]">
+                    <Globe className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-[#e3b873] font-bold text-xs tracking-wider uppercase block">
+                      Partner Network &amp; Supply
+                    </span>
+                    <h3 className="text-white font-serif font-bold text-xl sm:text-2xl tracking-tight">
+                      Global Trade Partners
+                    </h3>
+                  </div>
                 </div>
-                <div>
-                  <span className="text-[#e3b873] font-bold text-xs tracking-wider uppercase block">
-                    Trade Desk &amp; Middle East Hub
-                  </span>
-                  <h3 className="text-white font-serif font-bold text-xl sm:text-2xl tracking-tight">
-                    Dubai, UAE
-                  </h3>
-                </div>
+                <p className="text-white/90 text-sm sm:text-[14.5px] leading-relaxed font-sans mb-4">
+                  Every partnership is built on supply they can count on.
+                </p>
               </div>
-              <p className="text-white/90 text-sm sm:text-[14.5px] leading-relaxed font-sans mb-4">
-                Runs international trade execution, maritime container logistics, and Middle East &amp; Gulf distribution.
-              </p>
               <div className="flex flex-wrap gap-2 pt-3 border-t border-white/15 text-[11px] font-semibold text-white/85">
-                <span className="px-3 py-1 rounded-lg bg-white/10 border border-white/15">Trade Execution</span>
-                <span className="px-3 py-1 rounded-lg bg-white/10 border border-white/15">Maritime Freight</span>
-                <span className="px-3 py-1 rounded-lg bg-white/10 border border-white/15">Gulf Distribution</span>
+                {["Wholesalers", "Distributors", "Retail Chains", "Hotels & Resorts", "Cafés & Roasters", "Food Manufacturers"].map((partner) => (
+                  <span key={partner} className="px-3 py-1 rounded-lg bg-white/10 border border-white/15">
+                    {partner}
+                  </span>
+                ))}
               </div>
             </div>
-          </div>
-
-          {/* 3. Partner Network Commercial Bar */}
-          <div
-            data-reveal
-            data-delay="280"
-            className="p-6 sm:p-7 rounded-2xl bg-white/[0.08] border border-white/20 backdrop-blur-md flex flex-col lg:flex-row items-center justify-between gap-5"
-          >
-            <div className="flex flex-wrap items-center gap-2 justify-center lg:justify-start">
-              <span className="text-xs uppercase tracking-[0.2em] text-[#e3b873] font-bold font-sans mr-2">
-                Supplying:
-              </span>
-              {["Wholesalers", "Distributors", "Retail Chains", "Hotels & Resorts", "Cafés & Roasters", "Food Manufacturers"].map((partner) => (
-                <span
-                  key={partner}
-                  className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/12 hover:bg-white/20 text-white border border-white/20 transition-all duration-300 shadow-2xs"
-                >
-                  {partner}
-                </span>
-              ))}
-            </div>
-            <p className="text-xs sm:text-sm text-white/95 font-sans font-medium text-center lg:text-right shrink-0">
-              Every partnership is built on supply they can count on.
-            </p>
           </div>
         </div>
       </div>

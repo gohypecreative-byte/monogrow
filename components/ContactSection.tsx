@@ -238,7 +238,6 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
               {[
                 { Icon: MapPin, label: "Origin Hub", value: "Kathmandu, Nepal" },
                 { Icon: Mail, label: "Trade Desk", value: "hello@monagrow.com", href: "mailto:hello@monagrow.com" },
-                { Icon: Phone, label: "Enquiry Line", value: "+971 53 462 527", href: "tel:+97153462527" },
               ].map(({ Icon, label, value, href }) => {
                 const Tag = href ? "a" : "div";
                 return (

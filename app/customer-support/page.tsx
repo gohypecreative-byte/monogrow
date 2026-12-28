@@ -72,23 +72,6 @@ export default function CustomerSupportPage() {
           {/* Direct Support Channels Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-14">
             <div className="p-6 rounded-3xl bg-white border border-[#e8e2d8] shadow-sm flex flex-col justify-between gap-4">
-              <div className="space-y-2">
-                <div className="w-10 h-10 rounded-2xl bg-[#740707]/10 flex items-center justify-center text-[#740707]">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-lg text-[#30241e]">Direct Phone Line</h3>
-                <p className="text-xs sm:text-sm text-[#665750] leading-relaxed">
-                  Call our trade desk directly for urgent spot inquiries and container updates.
-                </p>
-              </div>
-              <a
-                href="tel:+97153462527"
-                className="text-sm font-bold text-[#740707] hover:underline inline-flex items-center gap-1"
-              >
-                +971 53 462 527 <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-
             <div className="p-6 rounded-3xl bg-white border border-[#e8e2d8] shadow-sm flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="w-10 h-10 rounded-2xl bg-[#740707]/10 flex items-center justify-center text-[#740707]">

@@ -272,6 +272,7 @@ export default function WholesaleCalculator({ onOpenQuoteModal }: { onOpenQuoteM
     setVariety(next.varieties[0]);
     setProcessing(next.processes[0]);
     setGrade(next.grades[0]);
+    setOrigin(next.label === "Dry Fruits" ? "United States" : next.label === "Coffee" ? "Brazil" : "India");
     const productRateInCurrency = Math.round(next.rate * CURRENCY_RATES[currency]);
     setRates((previous) => ({ ...previous, rate: String(productRateInCurrency) }));
   }
@@ -402,7 +403,12 @@ export default function WholesaleCalculator({ onOpenQuoteModal }: { onOpenQuoteM
                       value={origin}
                       onChange={(event) => setOrigin(event.target.value)}
                     >
-                      {["India", "Pakistan", "Nepal", "Other / discuss with us"].map((value) => (
+                      {(product.label === "Dry Fruits"
+                        ? ["United States", "Turkey", "Nepal", "Other / discuss with us"]
+                        : product.label === "Coffee"
+                        ? ["Brazil", "Vietnam", "Nepal", "Other / discuss with us"]
+                        : ["India", "Pakistan", "Nepal", "Other / discuss with us"]
+                      ).map((value) => (
                         <option key={value}>{value}</option>
                       ))}
                     </select>
